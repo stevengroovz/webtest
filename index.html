@@ -25,13 +25,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Inter+Tight:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-cutout.webp"
         imagesrcset="assets/img/hero-cutout-1000.webp 1000w, assets/img/hero-cutout-1400.webp 1400w, assets/img/hero-cutout.webp 1874w"
         imagesizes="(max-width: 900px) 92vw, 55vw" fetchpriority="high">
   <!-- style.css = shared look (also used by the press kit); fan.css = this page only -->
   <link rel="stylesheet" href="css/style.css?v=33">
   <link rel="stylesheet" href="css/fan.css?v=8">
+  <link rel="stylesheet" href="css/fx.css?v=8">
 </head>
 <body class="fan">
 
@@ -65,7 +66,8 @@
     <section class="fhero">
       <div class="fhero__inner">
         <p class="eyebrow fhero__eyebrow" data-i18n="f.hero.eyebrow"><span class="dot"></span>New single — “Low Effort” out now</p>
-        <h1 class="hero__title fhero__title">Steve&nbsp;N<span class="red">.</span></h1>
+        <!-- "Steve" = modern type, "N" = retro pixel letter drawn on top of the real one -->
+        <h1 class="hero__title fhero__title">Steve&nbsp;<span class="pxn">N<svg viewBox="0 0 11 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h4v1h-4zM8 0h3v1h-3zM0 1h4v1h-4zM8 1h3v1h-3zM0 2h5v1h-5zM8 2h3v1h-3zM0 3h6v1h-6zM8 3h3v1h-3zM0 4h3v1h-3zM4 4h3v1h-3zM8 4h3v1h-3zM0 5h3v1h-3zM5 5h6v1h-6zM0 6h3v1h-3zM6 6h5v1h-5zM0 7h3v1h-3zM7 7h4v1h-4zM0 8h3v1h-3zM7 8h4v1h-4z"/></svg></span><span class="red">.</span></h1>
 
         <!-- Same transparent cut-out as the press kit, in front of the name -->
         <img class="hero__photo" src="assets/img/hero-cutout.webp"
@@ -111,7 +113,7 @@
           </a>
           <div class="latest__info">
             <p class="eyebrow" data-i18n="rel.eyebrow"><span class="dot"></span>Latest release — Out now</p>
-            <h3 class="latest__title">Low Effort</h3>
+            <h3 class="latest__title">L<span class="pxn px-o">o<svg viewBox="0 0 12 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 0h8v1h-8zM1 1h10v1h-10zM0 2h4v1h-4zM8 2h4v1h-4zM0 3h4v1h-4zM8 3h4v1h-4zM0 4h4v1h-4zM8 4h4v1h-4zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM1 7h10v1h-10zM2 8h8v1h-8z"/></svg></span>w Effort</h3>
             <p class="latest__by">Steve N &amp; Mert Erkan</p>
             <p class="latest__label">Aqstica Audio · <span data-i18n="f.m.nov">Nov 2026</span></p>
             <iframe class="latest__player" src="https://open.spotify.com/embed/track/1wea00ieN9teG7W91s9bau?utm_source=generator&amp;theme=0"
@@ -211,7 +213,7 @@
       <div class="container">
         <div class="hl__content">
           <p class="eyebrow" data-i18n="f.sets.eyebrow">03 — Sets</p>
-          <h2 class="title hl__title" data-text="Live sets." data-i18n="f.sets.title">Live sets<span class="red">.</span></h2>
+          <h2 class="title hl__title" data-text="Live sets." data-i18n="f.sets.title">Li<span class="pxn px-v">v<svg viewBox="0 0 8 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M0 0h3v1h-3zM5 0h3v1h-3zM0 1h3v1h-3zM5 1h3v1h-3zM0 2h3v1h-3zM5 2h3v1h-3zM1 3h2v1h-2zM5 3h2v1h-2zM1 4h2v1h-2zM5 4h2v1h-2zM1 5h6v1h-6zM2 6h4v1h-4zM2 7h4v1h-4zM3 8h2v1h-2z"/></svg></span>e sets<span class="red">.</span></h2>
           <p class="hl__lead reveal" data-i18n="f.sets.lead">Recorded live. Press play and turn it up.</p>
 
           <div class="reveal">
@@ -250,7 +252,7 @@
       <div class="container performances__inner">
         <div class="performances__head reveal">
           <p class="eyebrow" data-i18n="f.shows.eyebrow">04 — Shows</p>
-          <h2 class="title title--xl" data-i18n="f.shows.title">Shows<span class="red">.</span></h2>
+          <h2 class="title title--xl" data-i18n="f.shows.title">Sh<span class="pxn px-oo">o<svg viewBox="0 0 9 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 0h5v1h-5zM1 1h7v1h-7zM0 2h3v1h-3zM6 2h3v1h-3zM0 3h3v1h-3zM6 3h3v1h-3zM0 4h3v1h-3zM6 4h3v1h-3zM0 5h3v1h-3zM6 5h3v1h-3zM0 6h3v1h-3zM6 6h3v1h-3zM1 7h7v1h-7zM2 8h5v1h-5z"/></svg></span>ws<span class="red">.</span></h2>
           <p class="performances__lead" data-i18n="f.shows.lead">New dates are on the way. Follow on Bandsintown to get a heads-up when Steve N plays near you.</p>
         </div>
 
@@ -391,7 +393,8 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=12"></script>
+  <script src="js/i18n.js?v=15"></script>
+  <script src="js/fx.js?v=6"></script>
   <script>
     // Safety net: any link to another website always opens in a new tab
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {

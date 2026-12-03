@@ -25,12 +25,13 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Inter+Tight:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Inter+Tight:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <!-- Start loading the hero photo right away (largest image on first screen) -->
   <link rel="preload" as="image" href="../assets/img/hero-cutout.webp"
         imagesrcset="../assets/img/hero-cutout-1000.webp 1000w, ../assets/img/hero-cutout-1400.webp 1400w, ../assets/img/hero-cutout.webp 1874w"
         imagesizes="(max-width: 900px) 92vw, 55vw" fetchpriority="high">
   <link rel="stylesheet" href="../css/style.css?v=33">
+  <link rel="stylesheet" href="../css/fx.css?v=8">
 </head>
 <body>
 
@@ -177,7 +178,7 @@
           </a>
           <div class="release__info">
             <p class="eyebrow" data-i18n="rel.eyebrow"><span class="dot"></span>Latest release — Out now</p>
-            <h3 class="release__title">Low Effort</h3>
+            <h3 class="release__title">L<span class="pxn px-o">o<svg viewBox="0 0 12 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 0h8v1h-8zM1 1h10v1h-10zM0 2h4v1h-4zM8 2h4v1h-4zM0 3h4v1h-4zM8 3h4v1h-4zM0 4h4v1h-4zM8 4h4v1h-4zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM1 7h10v1h-10zM2 8h8v1h-8z"/></svg></span>w Effort</h3>
             <p class="release__artists">Steve N &amp; Mert Erkan</p>
             <p class="release__label">Aqstica Audio · AQSTICA 022</p>
             <p class="release__k" data-i18n="rel.k">Featured on Spotify editorial</p>
@@ -376,7 +377,8 @@
     </div>
   </footer>
 
-  <script src="../js/i18n.js?v=12"></script>
+  <script src="../js/i18n.js?v=15"></script>
+  <script src="../js/fx.js?v=6"></script>
   <script>
     // Safety net: any link to another website always opens in a new tab
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {

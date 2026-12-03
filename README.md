@@ -19,8 +19,8 @@ index.html
 favicon.ico
 .nojekyll      ← empty file: tells GitHub Pages to serve the files as they are (faster)
 presskit/      ← the press kit page
-css/           ← style.css (shared) + fan.css (fan page)
-js/            ← i18n.js (EN / ES / FR for both pages)
+css/           ← style.css (shared) + fan.css (fan page) + fx.css (vintage TV / glitch look, both pages)
+js/            ← i18n.js (EN / ES / FR for both pages) + fx.js (photo pixel reveals, title glitches)
 assets/        ← images, logos, icons (assets/img/fan/ = fan page images)
 ```
 
@@ -78,6 +78,7 @@ Until the domain is connected, link previews show no image; everything else work
 | `assets/img/support-<videoID>.webp` | Press kit support clip covers |
 | `assets/img/perf-3200.webp` / `-1200.webp` | Press kit Performances background |
 | `assets/img/contact.webp` | Press kit Booking ("Let's play.") photo |
+| `assets/img/fx-grain.png` | Film grain texture over the whole site |
 | `assets/img/og-steve-n.jpg` | Preview image when a link is shared (1200×630) |
 | `assets/logo/steve-n-logo-navy.webp` / `-white.webp` | Logos |
 | `favicon.ico`, `assets/icons/` | Tab icon and iPhone home-screen icon |
@@ -92,9 +93,14 @@ The switcher in the top-right corner translates the whole page without reloading
   and remembers the choice.
 
 ## Editing tips
+- **Vintage TV look** (`css/fx.css` + `js/fx.js`): light film grain, mono labels, soft scanlines only on the big photo panels, photos that load as
+  pixels then sharpen, rare RGB glitches on the big titles, red light halo on titles over dark (`--halo` in `fx.css`),
+  the pixel letters (`.pxn`: N in Steve N, O in Low Effort, V in Live sets, O in Shows; ES/FR variants in `i18n.js`) and the trail the name leaves when you scroll (section 6 of `fx.js`), ▶ PLAY / ● REC overlay on the big photos.
+  Grain strength: `opacity` under `body::after` in `fx.css`. To switch the whole look off, remove the
+  `fx.css` and `fx.js` lines from both pages. Visitors with "reduce motion" on get the still look only.
 - **Colours**: at the top of `css/style.css` under `:root` (`--red`, `--navy`, `--cream`…).
 - **Press kit hero overlap**: `--photo-overlap` under `.hero__photo` in `style.css`.
 - **DJ set**: replace the SoundCloud track URL inside the SoundCloud `<iframe>`; the artwork updates itself.
 - **Booking messages** (press kit): the Email and WhatsApp links contain the pre-filled text (URL-encoded).
 - **Cache**: after editing a CSS or JS file, raise its `?v=` number where it's linked
-  (`style.css?v=33`, `fan.css?v=8`, `i18n.js?v=12`, in both pages for shared files) so returning visitors get the new version.
+  (`style.css?v=33`, `fan.css?v=8`, `fx.css?v=8`, `i18n.js?v=15`, `fx.js?v=6`, in both pages for shared files) so returning visitors get the new version.

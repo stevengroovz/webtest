@@ -1,0 +1,235 @@
+/* =========================================================
+   STEVE N — "Signal" layer (both pages)
+   Vintage TV / film look on top of style.css + fan.css:
+   light film grain, mono labels, soft scanlines ONLY on the big photo panels, pixel "signal" reveals on photos,
+   rare RGB-split glitches. Structure and colours stay the same.
+   Effects that move are switched off for "reduce motion" users.
+   ========================================================= */
+
+:root {
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --scan: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .065) 0 1px, rgba(0, 0, 0, 0) 1px 4px);
+  --vignette: radial-gradient(ellipse 85% 85% at 50% 50%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, .22) 100%);
+  --fx-cyan: #00E1FF;
+  /* red light bleeding around bright letters, like film halation: tight edge + soft bloom */
+  --halo: 0 0 .012em rgba(255, 0, 30, .95), 0 0 .04em rgba(255, 0, 30, .5), 0 0 .14em rgba(255, 0, 30, .2);
+}
+
+html, main { overflow-x: clip; }   /* a glitch can never make the page scroll sideways */
+
+::selection { background: var(--red); color: var(--white); }
+
+/* ---------- Film grain over the whole page ---------- */
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 100;
+  inset: -50%;
+  background: url("../assets/img/fx-grain.png") 0 0 / 160px;
+  opacity: .05;
+  pointer-events: none;
+  animation: fx-grain 1s steps(1) infinite;
+}
+@keyframes fx-grain {
+  0%   { translate: 0 0; }
+  12%  { translate: -38px 22px; }
+  25%  { translate: 61px -45px; }
+  37%  { translate: -14px 73px; }
+  50%  { translate: 47px 9px; }
+  62%  { translate: -66px -31px; }
+  75%  { translate: 25px 58px; }
+  87%  { translate: -52px -70px; }
+}
+
+/* ---------- Mono labels (small caps text like a device UI) ---------- */
+.eyebrow, .nav__links a, .nav__pill, .lang button, .btn, .seg, .tlink,
+.disc__date, .archive__k, .ctile__k, .ctile__copy, .facts__head, .facts dt,
+.stat__label, .stats__note, .hl__stamp, .hl__badge span, .tour__soon,
+.release__k, .embed__label, .block__title, .performances__label, .bigList small,
+.playlist__n, .footer__inner p, .footer__top, .release__playlists li {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-stretch: normal;
+  font-variation-settings: normal;
+}
+.eyebrow { font-size: .74rem; letter-spacing: .12em; }
+.nav__links a { font-size: .76rem; letter-spacing: .08em; }
+.nav__pill, .lang button { letter-spacing: .06em; }
+.btn { font-size: .82rem; letter-spacing: .08em; }
+.btn--lg { font-size: .86rem; }
+.seg { letter-spacing: .1em; }
+.tlink { font-size: .74rem; letter-spacing: .1em; }
+.stat__label { letter-spacing: .04em; }
+.footer__inner p { font-size: .74rem; letter-spacing: .04em; }
+.footer__top { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; }
+
+/* ---------- Soft TV screen: only the big photo panels (the ones with PLAY / REC) ----------
+   Heroes, covers, video thumbnails, backgrounds and the phone stay clean. */
+.hl__frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--scan), var(--vignette);
+  pointer-events: none;
+}
+
+/* Portrait "switches on" when the page opens: flicker + RGB split, then settles */
+.hero__photo { animation: fx-power 1.1s .15s both; }
+@keyframes fx-power {
+  0%   { opacity: 0; filter: brightness(2.4) drop-shadow(14px 0 0 rgba(0, 225, 255, .7)) drop-shadow(-14px 0 0 rgba(255, 0, 40, .7)); translate: 0 6px; }
+  12%  { opacity: .9; filter: brightness(1.8) drop-shadow(9px 0 0 rgba(0, 225, 255, .6)) drop-shadow(-9px 0 0 rgba(255, 0, 40, .6)); translate: -8px 0; }
+  18%  { opacity: .25; }
+  26%  { opacity: 1; filter: brightness(1.25) drop-shadow(5px 0 0 rgba(0, 225, 255, .45)) drop-shadow(-5px 0 0 rgba(255, 0, 40, .45)); translate: 5px 0; }
+  34%  { opacity: .7; translate: 0 0; }
+  44%  { opacity: 1; filter: brightness(1.05) drop-shadow(2px 0 0 rgba(0, 225, 255, .25)) drop-shadow(-2px 0 0 rgba(255, 0, 40, .25)); }
+  100% { opacity: 1; filter: none; translate: 0 0; }
+}
+/* occasional glitch on the portrait (added by fx.js) */
+/* (fx-power stays first in the list so it doesn't replay when the glitch ends) */
+.hero__photo.fx-hit { animation: fx-power 1.1s .15s both, fx-photo-hit .38s steps(1) both; }
+@keyframes fx-photo-hit {
+  0%   { filter: drop-shadow(7px 0 0 rgba(0, 225, 255, .55)) drop-shadow(-7px 0 0 rgba(255, 0, 40, .55)); translate: -6px 0; }
+  25%  { filter: drop-shadow(-4px 0 0 rgba(0, 225, 255, .5)) drop-shadow(4px 0 0 rgba(255, 0, 40, .5)); translate: 5px 0; }
+  50%  { filter: none; translate: 0 0; }
+  70%  { filter: drop-shadow(3px 0 0 rgba(0, 225, 255, .4)) drop-shadow(-3px 0 0 rgba(255, 0, 40, .4)); translate: -2px 0; }
+  100% { filter: none; translate: 0 0; }
+}
+
+/* ---------- Title glitch (fx.js adds two coloured "ghost" slices for ~0.45s) ---------- */
+.title, .latest__title, .release__title { position: relative; }
+.fx-glitching { animation: fx-jitter .45s steps(1) both; }
+@keyframes fx-jitter {
+  0%   { translate: 0 0; }
+  15%  { translate: -.025em 0; }
+  30%  { translate: .02em 0; }
+  45%  { translate: 0 0; }
+  65%  { translate: .03em 0; }
+  80%  { translate: -.01em 0; }
+  100% { translate: 0 0; }
+}
+.fx-ghost {
+  position: absolute !important;
+  inset: 0 !important;
+  width: auto !important;
+  margin: 0 !important;
+  pointer-events: none;
+  text-shadow: none !important;
+  animation: fx-slice-a .45s steps(1) both !important;
+}
+.fx-ghost, .fx-ghost *, .fx-ghost::after { color: var(--fx-c) !important; }
+.fx-ghost--a { --fx-c: var(--fx-cyan); }
+.fx-ghost--b { --fx-c: var(--red); animation-name: fx-slice-b !important; }
+@keyframes fx-slice-a {
+  0%   { clip-path: inset(18% 0 64% 0); translate: -.07em 0; }
+  18%  { clip-path: inset(62% 0 14% 0); translate: .05em 0; }
+  36%  { clip-path: inset(40% 0 47% 0); translate: -.09em 0; }
+  54%  { clip-path: inset(6% 0 84% 0);  translate: .04em 0; }
+  72%  { clip-path: inset(78% 0 6% 0);  translate: -.05em 0; }
+  100% { clip-path: inset(50% 0 50% 0); translate: 0 0; }
+}
+@keyframes fx-slice-b {
+  0%   { clip-path: inset(70% 0 10% 0); translate: .06em 0; }
+  18%  { clip-path: inset(10% 0 72% 0); translate: -.04em 0; }
+  36%  { clip-path: inset(52% 0 30% 0); translate: .08em 0; }
+  54%  { clip-path: inset(30% 0 58% 0); translate: -.06em 0; }
+  72%  { clip-path: inset(0 0 90% 0);   translate: .03em 0; }
+  100% { clip-path: inset(50% 0 50% 0); translate: 0 0; }
+}
+
+/* ---------- Red light halo (only big titles that sit on dark) ---------- */
+.fhero__title, .sets .hl__title, .booking .hl__title, .release__title { text-shadow: var(--halo); }
+.shows .title, .performances__head .title { text-shadow: 0 0 .025em rgba(255, 0, 30, .35), 0 0 .16em rgba(255, 0, 30, .16); }
+.bigList li { text-shadow: 0 0 .03em rgba(255, 0, 30, .8), 0 0 .14em rgba(255, 0, 30, .32), 0 2px 20px rgba(8, 19, 41, .6); }
+.bigList small { text-shadow: none; }
+.disc__soon { text-shadow: 0 0 .04em rgba(255, 0, 30, .95), 0 0 .3em rgba(255, 0, 30, .5); }
+
+/* ---------- Retro pixel letters (one per title at most) + hero scroll glide ----------
+   The real letter stays in the text (invisible); the SVG covers its cap-height box. */
+.pxn { position: relative; -webkit-text-fill-color: transparent; text-shadow: none; }
+.pxn svg {
+  position: absolute;         /* N in Archivo (hero) */
+  left: .069em; top: .187em;
+  width: .867em; height: .69em;
+  overflow: visible;
+  fill: currentColor;
+}
+/* a touch narrower than the real letter, so it never collides with its neighbours in these tight titles */
+.px-o svg { left: .09em; width: .825em; }                                  /* O in Archivo ("Low Effort") */
+/* Inter Tight titles */
+.px-v svg  { left: .1em;   top: .242em; width: .575em; height: .727em; }
+.px-n svg  { left: .07em;  top: .242em; width: .585em; height: .727em; }
+.px-oo svg { left: .1em;   top: .242em; width: .58em; height: .727em; }
+.px-d svg  { left: .04em;  top: .242em; width: .58em; height: .727em; }
+.fhero__title .pxn svg, .sets .pxn svg, .release__title .pxn svg {
+  filter: drop-shadow(0 0 .008em rgba(255, 0, 30, .8)) drop-shadow(0 0 .045em rgba(255, 0, 30, .28));
+}
+.fx-ghost .pxn svg { filter: none !important; }
+.fx-trail { position: absolute; left: 0; top: 0; z-index: 0; pointer-events: none; }
+
+/* ---------- Pixel "signal" reveal on photos (canvas drawn by fx.js) ---------- */
+.fx-wait { opacity: 0 !important; }
+.fx-px {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+/* ---------- VHS on-screen display in the corner of the big photos ---------- */
+.fx-osd {
+  position: absolute;
+  z-index: 2;
+  top: clamp(1rem, 2vw, 1.6rem);
+  left: clamp(1rem, 2vw, 1.6rem);
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  font: 500 .7rem/1 var(--font-mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .88);
+  text-shadow: -1px 0 rgba(0, 225, 255, .45), 1px 0 rgba(255, 0, 40, .5), 0 0 8px rgba(255, 255, 255, .35);
+  pointer-events: none;
+}
+.fx-osd b { display: inline-flex; align-items: center; gap: .5em; font-weight: 500; }
+.fx-osd b::before {                       /* ▶ drawn in CSS (no emoji on phones) */
+  content: "";
+  width: 0; height: 0;
+  border-left: .62em solid currentColor;
+  border-top: .38em solid transparent;
+  border-bottom: .38em solid transparent;
+}
+.fx-osd--rec b::before {
+  width: .62em; height: .62em;
+  border: 0;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 8px rgba(255, 0, 0, .8);
+  animation: fx-blink 1.2s steps(1) infinite;
+}
+.fx-osd i { font-style: normal; opacity: .8; }
+@keyframes fx-blink { 50% { opacity: 0; } }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .fx-osd { left: auto; right: var(--gutter); top: var(--gutter); align-items: flex-end; font-size: .62rem; }
+  .hl__photo:has(.hl__badge) .fx-osd { display: none; }   /* press kit: stamp + badge already sit there */
+}
+@media (max-width: 560px) {
+  .btn { font-size: .78rem; letter-spacing: .06em; }
+  .seg { letter-spacing: .04em; }
+  .eyebrow { font-size: .68rem; letter-spacing: .08em; }
+}
+
+/* ---------- Touch screens: lighter grain, no grain animation (battery) ---------- */
+@media (hover: none) {
+  body::after { animation: none; opacity: .045; }
+}
+
+/* ---------- Reduced motion: keep the texture, drop the movement ---------- */
+@media (prefers-reduced-motion: reduce) {
+  body::after, .hero__photo, .fx-osd--rec b::before { animation: none !important; }
+}
