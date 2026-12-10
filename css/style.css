@@ -526,6 +526,12 @@ strong { font-weight: 700; }
 }
 .embed iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 
+/* SoundCloud players: dark card with small moving bars while the player loads
+   (SoundCloud can take a few seconds; without this the space looks empty) */
+.sc-player {
+  background: #0B1630 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='24' viewBox='0 0 26 24'><rect x='0' y='6' width='6' height='18' rx='1' fill='%23FF0000'><animate attributeName='height' values='6;24;6' dur='1s' begin='0s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='0s' repeatCount='indefinite'/></rect><rect x='10' y='6' width='6' height='18' rx='1' fill='%23FF0000'><animate attributeName='height' values='6;24;6' dur='1s' begin='.2s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='.2s' repeatCount='indefinite'/></rect><rect x='20' y='6' width='6' height='18' rx='1' fill='%23FF0000'><animate attributeName='height' values='6;24;6' dur='1s' begin='.4s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='.4s' repeatCount='indefinite'/></rect></svg>") center / 26px 24px no-repeat;
+}
+
 /* Thin drawn arrow (replaces the ↗ glyph everywhere) */
 .arw {
   width: 1em; height: 1em; flex: none;

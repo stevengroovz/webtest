@@ -94,7 +94,7 @@ The switcher in the top-right corner translates the whole page without reloading
 
 ## Editing tips
 - **Vintage TV look** (`css/fx.css` + `js/fx.js`): light film grain, mono labels, soft scanlines only on the big photo panels, photos that load as
-  pixels then sharpen, rare RGB glitches on the big titles, red light halo on titles over dark (`--halo` in `fx.css`),
+  pixels then sharpen, rare RGB glitches on the big titles,
   the pixel letters (`.pxn`: N in Steve N, O in Low Effort, V in Live sets, O in Shows; ES/FR variants in `i18n.js`) and the trail the name leaves when you scroll (section 6 of `fx.js`), ▶ PLAY / ● REC overlay on the big photos.
   Grain strength: `opacity` under `body::after` in `fx.css`. To switch the whole look off, remove the
   `fx.css` and `fx.js` lines from both pages. Visitors with "reduce motion" on get the still look only.
@@ -103,4 +103,4 @@ The switcher in the top-right corner translates the whole page without reloading
 - **DJ set**: replace the SoundCloud track URL inside the SoundCloud `<iframe>`; the artwork updates itself.
 - **Booking messages** (press kit): the Email and WhatsApp links contain the pre-filled text (URL-encoded).
 - **Cache**: after editing a CSS or JS file, raise its `?v=` number where it's linked
-  (`style.css?v=33`, `fan.css?v=8`, `fx.css?v=8`, `i18n.js?v=15`, `fx.js?v=6`, in both pages for shared files) so returning visitors get the new version.
+  (`style.css?v=34`, `fan.css?v=8`, `fx.css?v=11`, `i18n.js?v=15`, `fx.js?v=10`, in both pages for shared files) so returning visitors get the new version.

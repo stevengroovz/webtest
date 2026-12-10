@@ -168,14 +168,46 @@
       return g;
     });
     ghosts.forEach(function (g) { t.appendChild(g); });   // after cloning both, so one never ends up inside the other
-    if (photo && t.classList.contains('hero__title')) {
-      photo.classList.add('fx-hit');
-      setTimeout(function () { photo.classList.remove('fx-hit'); }, 400);
-    }
+    if (photo && t.classList.contains('hero__title')) photoGlitch();
     setTimeout(function () {
       ghosts.forEach(function (g) { g.remove(); });
       t.classList.remove('fx-glitching');
     }, 460);
+  }
+  // Portrait glitch: two thin horizontal bands of the picture flash with an RGB split (they stay in place),
+  // three quick frames (~0.2s), then it's clean again. The picture itself never moves.
+  function photoGlitch() {
+    if (photo.dataset.fxBusy || !photo.complete || !photo.offsetParent) return;
+    photo.dataset.fxBusy = '1';
+    var par = photo.offsetParent, pr = par.getBoundingClientRect(), r = photo.getBoundingClientRect();
+    var cs = getComputedStyle(photo), mask = cs.webkitMaskImage || cs.maskImage;
+    var masked = !!mask && mask !== 'none';   // phones: the picture fades out lower down, keep the bands where it's solid
+    var slices = [0, 1].map(function () {
+      var c = new Image();
+      c.src = photo.currentSrc || photo.src;
+      c.alt = ''; c.setAttribute('aria-hidden', 'true');
+      c.className = 'fx-slice';
+      c.style.cssText = 'left:' + (r.left - pr.left - par.clientLeft) + 'px;top:' + (r.top - pr.top - par.clientTop) + 'px;width:' + r.width + 'px;height:' + r.height + 'px;';
+      if (masked) { c.style.webkitMaskImage = mask; c.style.maskImage = mask; }
+      photo.after(c);
+      return c;
+    });
+    function band(c, minH, maxH) {
+      var top = rnd(14, masked ? 36 : 58), h = rnd(minH, maxH);
+      c.style.clipPath = 'inset(' + top + '% 0 ' + Math.max(0, 100 - top - h) + '% 0)';
+      c.style.visibility = 'visible';
+    }
+    var frames = [
+      function () { band(slices[0], 1.5, 5); band(slices[1], .6, 2.2); },
+      function () { band(slices[0], 2, 7); slices[1].style.visibility = 'hidden'; },
+      function () { band(slices[1], .5, 1.6); slices[0].style.visibility = 'hidden'; }
+    ];
+    var f = 0;
+    (function next() {
+      if (f < frames.length) { frames[f++](); setTimeout(next, rnd(55, 85)); return; }
+      slices.forEach(function (c) { c.remove(); });
+      delete photo.dataset.fxBusy;
+    })();
   }
   (function loop() {
     setTimeout(function () {
@@ -224,7 +256,7 @@
     cv.className = 'fx-trail';
     cv.setAttribute('aria-hidden', 'true');
     sec.insertBefore(cv, sec.firstChild);
-    var ctx = cv.getContext('2d'), sprite = document.createElement('canvas');
+    var ctx = cv.getContext('2d'), sprite = document.createElement('canvas'), solid = document.createElement('canvas');
     var g = null, cur = 0, raf = 0;
 
     // Draw the name once as thin outlines, letter by letter where the browser placed each one
@@ -244,7 +276,7 @@
       s.font = '900 expanded ' + fs + 'px Archivo';
       var fm = s.measureText('N');
       var asc = fm.fontBoundingBoxAscent || fs * .878, desc = fm.fontBoundingBoxDescent || fs * .21;
-      var lw = Math.max(1.1, fs * .009) * 2, shapes = [];
+      var lw = Math.max(1.3, fs * .011) * 2, shapes = [];
       var walk = document.createTreeWalker(title, NodeFilter.SHOW_TEXT), n, r = document.createRange();
       while ((n = walk.nextNode())) {
         if (n.parentElement.closest('.fx-ghost, .pxn')) continue;
@@ -273,6 +305,15 @@
           s.restore();
         });
       });
+      solid.width = sprite.width; solid.height = sprite.height;
+      var f = solid.getContext('2d');
+      f.setTransform(dpr, 0, 0, dpr, pad * dpr, pad * dpr);
+      f.fillStyle = '#fff'; f.font = s.font; f.textBaseline = 'alphabetic';
+      shapes.forEach(function (o) {
+        f.save(); f.translate(o.x, o.y); f.scale(o.k, o.ky || 1);
+        if (o.p) f.fill(o.p); else f.fillText(o.ch, 0, 0);
+        f.restore();
+      });
       cv.width = g.W * dpr; cv.height = Math.ceil(g.h + g.max + 4) * dpr;
       cv.style.width = g.W + 'px'; cv.style.height = cv.height / dpr + 'px'; cv.style.top = g.y + 'px';
       draw();
@@ -286,12 +327,22 @@
       ctx.clearRect(0, 0, cv.width, cv.height);
       if (cur < 2) return;
       ctx.scale(g.dpr, g.dpr);
-      var p = cur / g.max, n = Math.max(2, Math.round(cur / Math.max(4.5, g.fs * .032)));
-      var bow = -Math.min(g.fs * .16, Math.max(0, g.x + g.pad) * .85) * p;       // sideways curve, stays inside the margin
-      for (var i = 0; i < n; i++) {
-        var u = i / n;
-        ctx.globalAlpha = (.2 + .6 * u * u) * Math.min(1, p * 3);
-        ctx.drawImage(sprite, g.x + bow * Math.sin(Math.PI * u), u * cur, g.w, g.h);
+      var p = cur / g.max, fade = Math.min(1, p * 3);
+      var bow = -Math.min(g.fs * .06, Math.max(0, g.x + g.pad) * .5) * p;        // slight sideways curve, stays inside the margin
+      var X = function (u) { return g.x + bow * Math.sin(Math.PI * u); };
+      // 1. a soft light smear: the filled name dragged along the path, thin at the top, denser near the letters
+      var m = Math.max(8, Math.min(48, Math.round(cur / 3)));
+      for (var i = 0; i < m; i++) {
+        var u = i / m;
+        ctx.globalAlpha = .05 * u * u * fade;
+        ctx.drawImage(solid, X(u), u * cur, g.w, g.h);
+      }
+      // 2. a few crisp outlines, spaced wider as they get older, fading out
+      var n = Math.max(1, Math.min(6, Math.round(cur / (g.fs * .22))));
+      for (var k = 1; k <= n; k++) {
+        var v = 1 - Math.pow(k / (n + 1), 1.35);
+        ctx.globalAlpha = (.12 + .58 * Math.pow(v, 2)) * fade;
+        ctx.drawImage(sprite, X(v), Math.round(v * cur), g.w, g.h);
       }
       // colour by height: the portrait's blues and violets at the start, red light near the letters
       ctx.globalCompositeOperation = 'source-in';
@@ -299,8 +350,14 @@
       var end = cur + g.h * .7, top = Math.min(end - g.fs * .5, Math.max(g.pad, window.scrollY + g.nav - g.y));   // start at the part below the menu bar
       var c = ctx.createLinearGradient(0, top, 0, end);
       c.addColorStop(0, '#1565D8'); c.addColorStop(.3, '#5A35D6'); c.addColorStop(.55, '#C2187A');
-      c.addColorStop(.78, '#FF1230'); c.addColorStop(1, '#FF9A7A');
+      c.addColorStop(.8, '#FF1230'); c.addColorStop(1, '#FF5A4A');
       ctx.fillStyle = c;
+      ctx.fillRect(0, 0, g.W, cv.height / g.dpr);
+      // soft edge under the menu bar instead of a hard cut
+      ctx.globalCompositeOperation = 'destination-in';
+      var mk = ctx.createLinearGradient(0, top, 0, top + g.fs * .7);
+      mk.addColorStop(0, 'rgba(0,0,0,0)'); mk.addColorStop(1, '#000');
+      ctx.fillStyle = mk;
       ctx.fillRect(0, 0, g.W, cv.height / g.dpr);
     }
 
