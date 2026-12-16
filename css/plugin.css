@@ -1,0 +1,660 @@
+/* =========================================================
+   STEVE N — "Plugin" look (both pages: <body class="plug">, loaded after the other stylesheets)
+   Same materials as the Chordsy / Bassmate / Breaktime / Bluprnt plugins:
+   warm charcoal panel, black glass screens, yellow key caps that light up and spill
+   their light around them, square lamps next to labels, LCD pixel lettering (js/plugin.js).
+   Only colours and materials change here; the layout comes from style.css (+ fan.css on the fan page).
+
+   How the light works (same trick as the plugins):
+   the glow of a lit cap sits on its ::after with z-index:-1, so it spreads BEHIND the cap.
+   Never put `filter` or `transform` on a lit cap: it would hide its own light.
+   ========================================================= */
+
+.plug {
+  /* plugin palette */
+  --y: #f7d950;            /* lit yellow */
+  --o: #ff6a30;            /* orange (second colour, like Bass in Chordsy) */
+  --g: #5cf244;            /* green status LED */
+  --ink: #f3efe6;          /* text */
+  --ink2: #cdc8be;         /* secondary text */
+  --mut: #a39d92;          /* labels */
+  --blk: #030202;          /* screens */
+  --seam: #2d2a26;
+  --lit: radial-gradient(120% 130% at 50% 42%, #fbe25e 0, #f7d84c 55%, #efc53b 100%);
+  --lit-hi: radial-gradient(120% 130% at 50% 42%, #fde873 0, #f9de5a 55%, #f2cb45 100%);
+  --dark: linear-gradient(#1c1917, #161412);
+  --cap: inset 0 1px 0 #ffffff0f, inset 0 0 0 1px #ffffff06, inset 0 -1px 0 #0005;
+  --spill: 0 0 4px #ffdc6e55, 0 0 12px #e6b64c3d, 0 0 30px 2px #bb913f2e;
+  --glass: 0 0 0 1px #050403, inset 0 0 0 1px #000, inset 0 0 0 2px #1f1c19, 0 2px 0 #ffffff08;
+
+  /* the shared style.css colours, re-pointed */
+  --red: var(--y);
+  --red-dark: #efc53b;
+  --navy: #181614;
+  --navy-deep: #121010;
+  --cream: var(--ink);
+  --white: var(--ink);
+  --ink-muted: var(--mut);
+  --line: #ffffff12;
+  --line-light: #ffffff14;
+  --fx-cyan: var(--y);     /* glitch ghosts: yellow + orange instead of cyan + red */
+
+  background: #171513;
+  color: var(--ink);
+}
+.plug::after { opacity: .055; }   /* film grain (fx.css) */
+.plug ::selection { background: var(--y); color: #2a1d00; }
+.plug :focus-visible { outline: 2px solid var(--y); outline-offset: 3px; }
+.plug .red { color: var(--o); }
+
+/* ---------- Type: plain grotesk like the plugins (no mono) ---------- */
+.plug :is(.eyebrow, .nav__links a, .nav__pill, .lang button, .btn, .tlink, .disc__date, .archive__k,
+         .tour__soon, .footer__inner p, .footer__top, .ctile__k, .ctile__copy, .facts__head, .facts dt,
+         .stat__label, .stats__note, .hl__stamp, .hl__badge span, .release__k, .embed__label, .block__title,
+         .performances__label, .bigList small, .playlist__n, .release__playlists li, .seg) {
+  font-family: var(--font);
+}
+
+/* Section label = plugin header: a square lamp + the name */
+.plug .eyebrow {
+  gap: .7em;
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .06em;
+  color: var(--mut);
+}
+.plug .eyebrow::before {
+  content: "";
+  flex: none;
+  width: .78em; height: .78em;
+  border-radius: 1.5px;
+  background: radial-gradient(#fbe466, #f5d247);
+  box-shadow: 0 0 2px #f7d950aa, 0 0 8px #e9b23a80, 0 0 18px #b8741e59;
+}
+.plug .eyebrow:has(.dot)::before { content: none; }
+
+/* .dot = the green status LED of the plugins' top bar */
+.plug .dot {
+  flex: none;
+  width: 1.15rem; height: .4rem;
+  border-radius: 1px;
+  background: linear-gradient(#5cf244, #2fd01f);
+  box-shadow: 0 0 4px #41e62b99, 0 0 12px #2fd01f66;
+  animation: none;
+}
+
+/* Big titles: off-white, the pixel letter lit yellow, the full stop orange */
+.plug .title, .plug .hero__title { color: var(--ink); }
+.plug .pxn { color: var(--y); }
+.plug .hl__title::after { color: var(--y); }                 /* letters over the photo */
+.plug .hl__title > .red { margin-left: 0; }                  /* so the orange full stop sits exactly under the yellow copy */
+.plug .section-head__aside { color: var(--mut); font-weight: 500; }
+
+/* ---------- Panels: one charcoal front panel, sections split by a machined seam ---------- */
+.plug .section,
+.plug .section--white,
+.plug .section--cream {
+  background: linear-gradient(100deg, #1a1715, #181614 45%, #161412);
+  box-shadow: inset 0 1px 0 #000, inset 0 2px 0 #ffffff07;
+}
+.plug .sets, .plug .performances { background: #121010; }
+
+/* ---------- Top bar ---------- */
+.plug .nav {
+  background: linear-gradient(#0d0b09, #0a0807);
+  -webkit-backdrop-filter: none;
+          backdrop-filter: none;
+  border-bottom: 1px solid #000;
+  box-shadow: 0 1px 0 #ffffff08;
+}
+.plug .nav__links a {
+  font-size: .86rem;
+  font-weight: 500;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--ink2);
+  transition: color .15s;
+}
+.plug .nav__links a:hover { color: var(--ink); }
+.plug .nav__links a::after {               /* a small lamp under the hovered tab */
+  left: 50%; right: auto; bottom: -9px;
+  width: 14px; height: 3px;
+  border-radius: 1px;
+  background: var(--y);
+  box-shadow: 0 0 6px #f7d95099;
+  transform: translateX(-50%) scaleX(0);
+}
+.plug .nav__links a:hover::after { transform: translateX(-50%) scaleX(1); }
+
+/* "Press kit" / "Home": thin outlined button */
+.plug .nav .nav__pill {
+  padding: .38rem .7rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink2);
+  font-size: .74rem;
+  font-weight: 500;
+  letter-spacing: .02em;
+  text-transform: none;
+}
+.plug .nav .nav__pill:hover { border-color: #ffffff38; background: #ffffff06; color: var(--ink); }
+.plug .nav .nav__pill:active { background: #ffffff0a; }
+
+/* Language = a thin outlined row; only the chosen one is lit */
+.plug .nav .lang {
+  isolation: isolate;
+  gap: 0;
+  padding: 2px;
+  border: 1px solid #ffffff1c;
+  border-radius: 5px;
+  background: transparent;
+  box-shadow: none;
+}
+.plug .nav .lang button {
+  position: relative;
+  padding: .3rem .45rem;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--mut);
+  font: 600 .7rem/1 var(--font);
+  letter-spacing: .06em;
+}
+.plug .nav .lang button:hover { color: var(--ink); }
+.plug .nav .lang button[aria-pressed="true"] { background: var(--lit); color: #3a2500; box-shadow: none; }
+.plug .nav .lang button[aria-pressed="true"]::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 8px #f7d95040;
+}
+
+/* ---------- Buttons: yellow key caps that light up ---------- */
+.plug .btn {
+  position: relative;
+  padding: .72rem 1.25rem;
+  border: 0;
+  border-radius: 4px;
+  font-size: .76rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  transition: background .15s, box-shadow .15s, color .15s;
+}
+.plug .btn:hover { transform: none; }
+.plug .btn--lg { padding: .8rem 1.4rem; font-size: .78rem; }
+.plug :is(.fhero__ctas, .hero__ctas) .btn { padding-inline: 1.6rem; }
+.plug .btn--red, .plug .pressband .btn--light {
+  background: var(--lit);
+  color: #3a2500;
+  box-shadow: inset 0 1px 0 #fff3a866;
+}
+.plug .btn--red::after, .plug .pressband .btn--light::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  box-shadow: var(--spill);
+  transition: opacity .2s;
+}
+.plug .btn--red:hover, .plug .pressband .btn--light:hover { background: var(--lit-hi); }
+.plug .btn--red:active, .plug .pressband .btn--light:active { box-shadow: inset 0 2px 5px #7a5a1099; }
+.plug .btn--red:active::after, .plug .pressband .btn--light:active::after { opacity: .6; }
+/* second button next to a lit one: thin outline */
+.plug .btn--light { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px #ffffff26; }
+.plug .btn--light:hover { background: #ffffff08; box-shadow: inset 0 0 0 1px #ffffff40; }
+.plug .btn--light:active { background: #ffffff0d; }
+/* the parents of lit caps must be their own layer, or the light ends up behind their background */
+.plug :is(.fhero__bottom, .hero__bottom, .tour, .pressband, .disc__art, .clip__media, .igphone__screen,
+           .release__art, .release__info, .booking__ctas) { isolation: isolate; }
+
+/* small text link with arrow */
+.plug .tlink {
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  border-bottom: 1px solid #f7d95066;
+  color: var(--ink);
+}
+.plug .tlink:hover { border-bottom-color: var(--y); }
+.plug .tlink:hover .arw { color: var(--y); }
+
+/* ---------- Hero ---------- */
+.plug .fhero {
+  --trail: #3b3014, #7a5f1c, #efc53b, #f7d950, #ff6a30;   /* the name's scroll trail (js/fx.js): olive → lit yellow → orange */
+  background:
+    radial-gradient(ellipse 34% 48% at 58% 60%, #f7d9501f, #f7d95000 70%),
+    radial-gradient(ellipse 22% 30% at 46% 78%, #ff6a3014, #ff6a3000 70%),
+    radial-gradient(ellipse 90% 80% at 55% 100%, #221e1a 0%, #141210 72%);
+}
+.plug .fhero::before { content: none; }
+.plug .fhero::after { background: linear-gradient(to bottom, #16141200, #171513 92%); }
+/* "New single" = the status readout of the plugins' top bar */
+.plug .fhero__eyebrow {
+  align-self: flex-start;
+  gap: .75rem;
+  padding: .45rem .8rem .45rem .7rem;
+  border-radius: 4px;
+  background: linear-gradient(#0d0b09, #0a0807);
+  box-shadow: 0 0 0 1px #000, inset 0 1px 0 #ffffff0a;
+  font-size: .8rem;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--ink2);
+}
+.plug .fhero__lead {
+  font-weight: 500;
+  letter-spacing: -.01em;
+  color: var(--ink);
+}
+
+/* platform icons: thin outlined squares */
+.plug .plat {
+  gap: .4rem;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.plug .plat a {
+  width: 36px; height: 36px;
+  border: 1px solid #ffffff1c;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink2);
+  transition: color .15s, border-color .15s, background .15s;
+}
+.plug .plat a:hover { border-color: #f7d95066; background: #f7d9500a; color: var(--y); transform: none; }
+.plug .plat a:active { background: #f7d95014; }
+.plug .plat svg { width: 17px; height: 17px; }
+
+/* portrait: switches on with a yellow / orange split instead of cyan / red */
+.plug .hero__photo { animation-name: px-power; }
+@keyframes px-power {
+  0%   { opacity: 0; filter: brightness(2.2) drop-shadow(12px 0 0 #f7d950b3) drop-shadow(-12px 0 0 #ff6a30b3); }
+  12%  { opacity: .9; filter: brightness(1.7) drop-shadow(8px 0 0 #f7d95099) drop-shadow(-8px 0 0 #ff6a3099); }
+  18%  { opacity: .25; }
+  26%  { opacity: 1; filter: brightness(1.2) drop-shadow(4px 0 0 #f7d95073) drop-shadow(-4px 0 0 #ff6a3073); }
+  34%  { opacity: .7; }
+  44%  { opacity: 1; filter: brightness(1.04) drop-shadow(2px 0 0 #f7d95040) drop-shadow(-2px 0 0 #ff6a3040); }
+  100% { opacity: 1; filter: none; }
+}
+.plug .fx-slice { filter: drop-shadow(3px 0 0 #f7d95099) drop-shadow(-3px 0 0 #ff6a3099) brightness(1.15) contrast(1.06); }
+.plug .fx-ghost--b { --fx-c: var(--o); }
+
+/* ---------- LCD pixel lettering (drawn by js/plugin.js) ---------- */
+.lcd {
+  display: inline-block;
+  vertical-align: top;
+  background: currentColor;
+  -webkit-mask: var(--lcd) 0 0 / 100% 100% no-repeat;
+          mask: var(--lcd) 0 0 / 100% 100% no-repeat;
+}
+.vh {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.fx-ghost .vh { display: none; }
+
+/* ---------- Music: latest release in a black glass screen ---------- */
+.plug .latest {
+  padding: clamp(1.25rem, 3.5vw, 3rem);
+  border-radius: 8px;
+  background: var(--blk);
+  box-shadow: var(--glass);
+}
+.plug .latest__art img { border-radius: 4px; box-shadow: 0 30px 50px -30px #000; }
+.plug .latest__vinyl {
+  background:
+    radial-gradient(circle, #1a1715 0 1.6%, var(--y) 1.8% 15%, #0b0b0b 15.3% 17%, transparent 17.2%),
+    conic-gradient(from 20deg, #fff0 0deg, #ffffff1c 25deg, #fff0 55deg, #fff0 180deg, #ffffff14 205deg, #fff0 235deg),
+    repeating-radial-gradient(circle, #141210 0 1.5px, #24211e 2px 3.5px);
+  box-shadow: 0 0 0 1px #2a2622, 0 20px 40px -20px #000;
+}
+.plug .latest__title {
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.plug .latest__by { font-weight: 600; color: var(--ink); }
+.plug .latest__label { color: var(--mut); font-weight: 500; }
+.plug .latest__player { border-radius: 8px; }
+
+/* ---------- Music: releases = covers in a black well, like the plugins' pads ---------- */
+.plug .discs {
+  padding: clamp(.6rem, 1.2vw, .9rem);
+  border-radius: 8px;
+  background: var(--blk);
+  box-shadow: 0 0 0 1px #0a0807, 0 2px 0 #ffffff0a;
+  gap: clamp(.6rem, 1.2vw, .9rem);
+}
+.plug .disc { padding: 0 0 .5rem; }
+.plug .disc__art { border-radius: 5px; background: #000; box-shadow: 0 2px 4px #000; }
+.plug .disc__art::after {                          /* the cap's bevel over the artwork */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 0 #ffffff2a, inset 0 0 0 1px #ffffff0f, inset 0 -1px 1px #0008;
+}
+.plug .disc__meta { padding: 0 .2rem; gap: .15rem; margin-top: .75rem; }
+.plug .disc__date { font-size: .72rem; font-weight: 500; letter-spacing: .04em; color: var(--y); }
+.plug .disc__title { font-size: 1rem; font-weight: 500; letter-spacing: .03em; color: var(--ink); }
+.plug .disc__by { font-size: .8rem; font-weight: 400; color: var(--mut); }
+.plug .disc__play, .plug .clip__play, .plug .release__play {
+  border-radius: 3px;
+  background: var(--lit);
+  color: #3a2500;
+  box-shadow: inset 0 1px 0 #fff3a866, 0 0 4px #ffdc6e55, 0 0 12px #e6b64c3d;
+}
+.plug .disc__play { width: 32px; height: 32px; font-size: .68rem; }
+.plug .clip__play { width: 36px; height: 36px; font-size: .74rem; }
+.plug .release__play { width: 40px; height: 40px; font-size: .82rem; }
+/* "Coming soon": a black screen with the pixel disco ball */
+.plug .disc--next .disc__art {
+  gap: .9rem;
+  background: #000;
+  color: var(--ink);
+}
+.plug .disc--next:hover .disc__art { transform: none; }
+.plug .disc--next .eq { display: none; }
+.plug .disc__soon { font-family: var(--font); font-size: clamp(1.1rem, 1.6vw, 1.35rem); font-weight: 500; letter-spacing: 0; text-transform: none; }
+.ball { display: block; width: 62%; height: auto; image-rendering: pixelated; }
+
+/* ---------- Studio / Sets ---------- */
+.plug .hl__lead { font-weight: 500; color: var(--ink2); }
+.plug .sets .hl__lead { color: var(--ink2); }
+.plug .hl__frame { background: #000; }
+.plug .hl__frame::after { background: linear-gradient(90deg, #161412a6 0%, #16141200 45%); }
+.plug .clip__media { border-radius: 6px; background: #000; box-shadow: 0 0 0 1px #000, 0 2px 0 #ffffff0a; }
+.plug .clip__cap { color: var(--mut); font-weight: 500; }
+.plug .clip__cap strong { color: var(--ink); font-weight: 600; }
+
+/* SoundCloud placeholder while it loads: black screen, yellow bars */
+.plug .sc-player {
+  border-radius: 8px;
+  background: #000 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='24' viewBox='0 0 26 24'><rect x='0' y='6' width='6' height='18' fill='%23f7d950'><animate attributeName='height' values='6;24;6' dur='1s' begin='0s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='0s' repeatCount='indefinite'/></rect><rect x='10' y='6' width='6' height='18' fill='%23f7d950'><animate attributeName='height' values='6;24;6' dur='1s' begin='.2s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='.2s' repeatCount='indefinite'/></rect><rect x='20' y='6' width='6' height='18' fill='%23f7d950'><animate attributeName='height' values='6;24;6' dur='1s' begin='.4s' repeatCount='indefinite'/><animate attributeName='y' values='18;0;18' dur='1s' begin='.4s' repeatCount='indefinite'/></rect></svg>") center / 26px 24px no-repeat;
+}
+.plug .archive { border-top-color: #ffffff12; }
+.plug .archive__k { font-size: .72rem; font-weight: 500; letter-spacing: .06em; color: var(--y); }
+.plug .archive__t { font-weight: 600; color: var(--ink); }
+.plug .archive__s { font-weight: 500; color: var(--mut); }
+
+/* ---------- Shows ---------- */
+.plug .performances__bg::after { content: none; }
+.plug .shows .performances__bg::before {
+  background: linear-gradient(180deg,
+    #121010c4 0,
+    #12101061 calc(var(--gc, 50%) - 9rem),
+    #1210100a calc(var(--gc, 50%) - 3rem),
+    #1210100a calc(var(--gc, 50%) + 3rem),
+    #121010c4 calc(var(--gc, 50%) + 9rem),
+    #121010 100%);
+}
+.plug .performances__lead { font-weight: 500; color: var(--ink2); text-shadow: 0 2px 16px #000c; }
+.plug .tour {
+  border: 0;
+  border-radius: 8px;
+  background: #030202d9;
+  box-shadow: var(--glass), 0 30px 60px -30px #000;
+}
+.plug .tour__soon { font-size: .8rem; font-weight: 500; letter-spacing: .08em; color: var(--ink); }
+.plug .tour .bit-widget { font-family: var(--font) !important; }
+.plug .tour .bit-widget .bit-button {
+  border-radius: 4px !important;
+  background: var(--lit) !important;
+  border-color: transparent !important;
+  color: #3a2500 !important;
+  font-weight: 700 !important;
+}
+
+/* ---------- Follow: the platforms as a preset list on a black screen ---------- */
+.plug .follow__lead { font-weight: 500; color: var(--ink2); }
+.plug .plist {
+  counter-reset: pl;
+  gap: 2px;
+  padding: .55rem;
+  border-radius: 8px;
+  background: var(--blk);
+  box-shadow: var(--glass);
+}
+.plug .plink {
+  counter-increment: pl;
+  gap: .8rem;
+  padding: .8rem .85rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  transition: background .15s;
+}
+.plug .plink::before {
+  content: counter(pl, decimal-leading-zero);
+  flex: none;
+  font-size: .82rem;
+  font-weight: 500;
+  color: var(--y);
+}
+.plug .plink:hover { background: #15120f; border: 0; transform: none; box-shadow: none; }
+.plug .plink__icon { width: 18px; height: 18px; color: var(--mut); transition: color .15s; }
+.plug .plink:hover .plink__icon { color: var(--y); }
+.plug .plink__txt strong { font-size: .9rem; font-weight: 500; letter-spacing: .04em; text-transform: uppercase; }
+.plug .plink__txt small { font-weight: 400; color: var(--mut); }
+.plug .plink .arw { opacity: .3; }
+.plug .plink:hover .arw { opacity: 1; color: var(--y); }
+
+/* Instagram phone: warmer frame, Follow as a lit cap */
+.plug .igphone__screen { border-color: #0a0807; box-shadow: 0 0 0 1.5px var(--seam), 0 60px 90px -40px #000; }
+.plug .igp__follow { border-radius: 5px; background: var(--lit); color: #3a2500; box-shadow: inset 0 1px 0 #fff3a866; }
+.plug .igp__follow:hover { background: var(--lit-hi); }
+
+/* ---------- Press kit band + footer ---------- */
+.plug .pressband {
+  background: linear-gradient(#0d0b09, #0a0807);
+  box-shadow: inset 0 1px 0 #000, inset 0 2px 0 #ffffff07;
+}
+.plug .pressband p { color: var(--ink2); font-weight: 500; }
+.plug .pressband strong { display: inline-flex; align-items: center; gap: .6em; color: var(--ink); font-weight: 600; }
+.plug .pressband strong::before {          /* orange lamp, like the Bass header */
+  content: "";
+  width: .7em; height: .7em;
+  border-radius: 1.5px;
+  background: radial-gradient(#ff8146, #fb612a);
+  box-shadow: 0 0 2px #ff6a30aa, 0 0 8px #e6521f80, 0 0 18px #9c330f59;
+}
+.plug .footer { background: #0a0807; box-shadow: inset 0 1px 0 #ffffff08; color: var(--mut); }
+.plug .footer__top { color: var(--ink); }
+.plug .footer__top:hover { color: var(--y); }
+
+/* =========================================================
+   Press kit (presskit/index.html)
+   ========================================================= */
+
+/* Hero: same warm light as the fan page */
+.plug .hero {
+  background:
+    radial-gradient(ellipse 34% 48% at 58% 60%, #f7d9501f, #f7d95000 70%),
+    radial-gradient(ellipse 22% 30% at 46% 78%, #ff6a3014, #ff6a3000 70%),
+    radial-gradient(ellipse 90% 80% at 55% 100%, #221e1a 0%, #141210 72%);
+}
+.plug .hero__eyebrow {
+  align-self: flex-start;
+  gap: .75rem;
+  padding: .45rem .8rem .45rem .7rem;
+  border-radius: 4px;
+  background: linear-gradient(#0d0b09, #0a0807);
+  box-shadow: 0 0 0 1px #000, inset 0 1px 0 #ffffff0a;
+  font-size: .8rem;
+  letter-spacing: .01em;
+  text-transform: none;
+  color: var(--ink2);
+}
+.plug .hero__lead { font-weight: 500; letter-spacing: -.01em; color: var(--ink); }
+.plug .hero__lead strong { font-weight: 700; }
+
+/* Key numbers: LCD read-outs on a black strip */
+.plug .stats {
+  background: var(--blk);
+  box-shadow: inset 0 1px 0 #000, inset 0 2px 0 #ffffff07, inset 0 -1px 0 #ffffff07;
+}
+.plug .stat { border-left-color: #ffffff12; }
+.plug .stat__num { font-family: var(--font); line-height: 1; letter-spacing: 0; color: var(--y); }
+.plug .stat__label { font-size: .8rem; font-weight: 500; letter-spacing: .04em; color: var(--ink2); }
+.plug .stats__note { font-weight: 500; color: var(--mut); }
+
+/* Genres ticker: a black LCD strip with yellow letters (was the red band) */
+.plug .marquee {
+  background: #000;
+  color: var(--y);
+  box-shadow: inset 0 1px 0 #ffffff0a, inset 0 -1px 0 #ffffff0a;
+}
+.plug .marquee__group { font-weight: 700; }
+.plug .marquee__group i { color: var(--o); opacity: 1; }
+
+/* About */
+.plug .lead { font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+.plug .about__text p:not(.eyebrow):not(.lead) { color: var(--ink2); }
+.plug .about__text strong { color: var(--ink); font-weight: 600; }
+.plug .facts { border-radius: 8px; background: var(--blk); box-shadow: var(--glass); }
+.plug .facts__head { font-size: .8rem; font-weight: 500; letter-spacing: .06em; color: var(--y); }
+.plug .facts dl div { border-bottom-color: #ffffff12; }
+.plug .facts dt { font-weight: 500; color: var(--mut); }
+.plug .facts dd { font-weight: 600; color: var(--ink); }
+
+/* Highlights */
+.plug .hl__badge {
+  border-radius: 8px;
+  background: var(--blk);
+  box-shadow: var(--glass), 0 24px 50px -20px #000;
+}
+.plug .hl__badge strong { font-family: var(--font); letter-spacing: 0; color: var(--y); }
+.plug .hl__badge span { font-weight: 500; letter-spacing: .06em; color: var(--ink2); }
+.plug .hl__stamp {
+  border: 0;
+  border-radius: 4px;
+  background: #0a0807cc;
+  box-shadow: 0 0 0 1px #000, inset 0 1px 0 #ffffff0a;
+  font-size: .7rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  color: var(--ink);
+}
+.plug .hl__stamp::before {
+  width: 6px; height: 6px;
+  border-radius: 1px;
+  background: radial-gradient(#ff8146, #fb612a);
+  box-shadow: 0 0 2px #ff6a30aa, 0 0 6px #e6521f80;
+}
+.plug .block__title { border-bottom: 1px solid #ffffff1f; font-size: .8rem; font-weight: 500; letter-spacing: .06em; color: var(--ink); }
+.plug .block__title span { color: var(--mut); }
+.plug .support { color: var(--ink); }
+.plug .support i { color: var(--o); }
+.plug .playlist li { border-bottom-color: #ffffff12; font-weight: 600; color: var(--ink); }
+.plug .playlist__n { font-weight: 500; color: var(--y); }
+
+/* Music: latest release in a black glass screen */
+.plug .release {
+  border-radius: 8px;
+  background: var(--blk);
+  box-shadow: var(--glass);
+}
+.plug .release__art { border-radius: 4px; }
+.plug .release__art:hover .release__play { transform: none; }
+.plug .release__title {
+  font-size: clamp(2.6rem, 6vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.plug .release__artists { font-weight: 600; color: var(--ink); }
+.plug .release__label, .plug .release__k { font-weight: 500; color: var(--mut); }
+.plug .release__playlists li {                  /* playlists as small outlined tags */
+  padding: .3rem .6rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 3px;
+  background: transparent;
+  font-size: .74rem;
+  font-weight: 500;
+  color: var(--ink2);
+}
+.plug .embed__label { display: flex; align-items: center; gap: .7em; font-size: .8rem; font-weight: 500; letter-spacing: .06em; color: var(--mut); }
+.plug .embed__label::before {
+  content: "";
+  width: .78em; height: .78em;
+  border-radius: 1.5px;
+  background: radial-gradient(#fbe466, #f5d247);
+  box-shadow: 0 0 2px #f7d950aa, 0 0 8px #e9b23a80;
+}
+.plug .embed iframe { border-radius: 8px; }
+
+/* Profile links: thin outlined buttons */
+.plug .music__links {
+  gap: .4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.plug .seg {
+  padding: .6rem 1.1rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink2);
+}
+.plug .seg + .seg { border-left: 1px solid #ffffff1c; }
+.plug .seg:hover { border-color: #ffffff38; background: #ffffff06; color: var(--ink); }
+.plug .seg:hover .seg__icon { color: var(--y); }
+.plug .seg:active { background: #ffffff0d; }
+
+/* Performances: warm black veil instead of navy */
+.plug .performances__bg::before {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 32%, #12101000 0%, #1210108c 100%),
+    linear-gradient(180deg, #12101059 0%, #1210101f 22%, #1210104d 45%, #121010c7 70%, #121010 97%);
+}
+.plug .performances__label { font-weight: 500; letter-spacing: .06em; border-bottom-width: 1px; }
+.plug .bigList li { text-shadow: 0 2px 20px #0009; }
+.plug .bigList small { font-weight: 500; color: var(--mut); }
+
+/* Booking */
+.plug .booking { background: #121010; }
+.plug .booking .hl__title { color: var(--ink); }
+.plug .booking__lead { font-weight: 500; color: var(--ink2); }
+.plug .ctile {
+  border: 0;
+  border-radius: 6px;
+  background: var(--blk);
+  box-shadow: var(--glass);
+}
+.plug a.ctile:hover, .plug .ctile--wide:hover { background: #0b0908; transform: none; border: 0; }
+.plug .ctile__k { font-weight: 500; letter-spacing: .06em; color: var(--mut); }
+.plug .ctile__v { font-weight: 600; color: var(--ink); }
+.plug a.ctile:hover .ctile__arrow { color: var(--y); }
+.plug .ctile__copy {
+  padding: .3rem .6rem;
+  border: 1px solid #ffffff1c;
+  border-radius: 3px;
+  background: transparent;
+  box-shadow: none;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--ink2);
+}
+.plug .ctile__copy:hover { border-color: #ffffff38; background: #ffffff06; color: var(--ink); }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .plug .discs { margin-inline: 0; padding: .6rem; scroll-padding-inline: .6rem; }
+}
+@media (max-width: 560px) {
+  .plug .plat a { width: 34px; height: 34px; }
+  .plug .fhero__eyebrow { font-size: .76rem; }
+  .plug .plist { padding: .4rem; }
+  .plug .plink { padding: .7rem .6rem; gap: .55rem; }
+}

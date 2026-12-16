@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- V2 TEST COPY: keeps this version out of Google. Delete this line before publishing it on stevengroovz.com -->
+  <meta name="robots" content="noindex, nofollow">
   <title>Steve N — House &amp; Indie Dance</title>
   <meta name="description" content="Steve N — groovy sexy indie dance house. New music, studio clips, DJ sets and upcoming shows.">
-  <meta name="theme-color" content="#081329">
+  <meta name="theme-color" content="#0a0807">
 
   <!-- Social share preview -->
   <link rel="canonical" href="https://stevengroovz.com/">
@@ -25,16 +27,18 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,800..900&family=Inter+Tight:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter+Tight:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="assets/img/hero-cutout.webp"
         imagesrcset="assets/img/hero-cutout-1000.webp 1000w, assets/img/hero-cutout-1400.webp 1400w, assets/img/hero-cutout.webp 1874w"
         imagesizes="(max-width: 900px) 92vw, 55vw" fetchpriority="high">
   <!-- style.css = shared look (also used by the press kit); fan.css = this page only -->
-  <link rel="stylesheet" href="css/style.css?v=34">
+  <link rel="stylesheet" href="css/style.css?v=35">
   <link rel="stylesheet" href="css/fan.css?v=8">
   <link rel="stylesheet" href="css/fx.css?v=11">
+  <!-- plugin.css = the look of the Chordsy / Bassmate plugins (both pages, needs class="plug" on the body tag) -->
+  <link rel="stylesheet" href="css/plugin.css?v=2">
 </head>
-<body class="fan">
+<body class="fan plug">
 
   <!-- ============ NAV ============ -->
   <header class="nav nav--dark">
@@ -77,7 +81,7 @@
 
         <div class="fhero__bottom">
           <!-- Same line as the Instagram bio; kept in English in every language on purpose -->
-          <p class="fhero__lead">groovy sexy indie dance house</p>
+          <p class="fhero__lead" data-pix>groovy sexy indie dance house</p>
           <div class="fhero__ctas">
             <a href="#music" class="btn btn--red" data-i18n="hero.listen">Listen</a>
             <!-- Quick links (link-in-bio) -->
@@ -113,7 +117,7 @@
           </a>
           <div class="latest__info">
             <p class="eyebrow" data-i18n="rel.eyebrow"><span class="dot"></span>Latest release — Out now</p>
-            <h3 class="latest__title">L<span class="pxn px-o">o<svg viewBox="0 0 12 9" preserveAspectRatio="none" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><path d="M2 0h8v1h-8zM1 1h10v1h-10zM0 2h4v1h-4zM8 2h4v1h-4zM0 3h4v1h-4zM8 3h4v1h-4zM0 4h4v1h-4zM8 4h4v1h-4zM0 5h4v1h-4zM8 5h4v1h-4zM0 6h4v1h-4zM8 6h4v1h-4zM1 7h10v1h-10zM2 8h8v1h-8z"/></svg></span>w Effort</h3>
+            <h3 class="latest__title" data-pix>Low Effort</h3>
             <p class="latest__by">Steve N &amp; Mert Erkan</p>
             <p class="latest__label">Aqstica Audio · <span data-i18n="f.m.nov">Nov 2026</span></p>
             <iframe class="latest__player" src="https://open.spotify.com/embed/track/1wea00ieN9teG7W91s9bau?utm_source=generator&amp;theme=0"
@@ -128,7 +132,7 @@
           <a class="disc disc--next" href="https://open.spotify.com/artist/0he1A3HWxtr44Ifk21DNKH" target="_blank" rel="noopener">
             <span class="disc__art">
               <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-              <span class="disc__soon" data-i18n="f.next.soon">Coming soon</span>
+              <span class="disc__soon" data-i18n="f.next.soon" data-pix>Coming soon</span>
             </span>
             <span class="disc__meta">
               <span class="disc__date" data-i18n="f.next.date">Next</span>
@@ -217,7 +221,7 @@
           <p class="hl__lead reveal" data-i18n="f.sets.lead">Recorded live. Press play and turn it up.</p>
 
           <div class="reveal">
-            <iframe class="sets__player sc-player" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stevengroovz/steve-n-live-set-odys-bar&amp;color=%23ff0000&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true"
+            <iframe class="sets__player sc-player" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/stevengroovz/steve-n-live-set-odys-bar&amp;color=%23f7d950&amp;auto_play=false&amp;hide_related=true&amp;show_comments=false&amp;show_user=true&amp;show_reposts=false&amp;show_teaser=false&amp;visual=true"
                     width="100%" height="360" frameborder="0" scrolling="no" loading="lazy" allow="autoplay"
                     title="Steve N — Live set at Odys Bar (SoundCloud)"></iframe>
           </div>
@@ -264,10 +268,10 @@
             <a class="bit-widget-initializer"
                data-artist-name="id_15647393"
                data-app-id="934645f240dbc12fce14d0aa3f4923f2"
-               data-text-color="#FFFFFF"
+               data-text-color="#F3EFE6"
                data-background-color="rgba(0,0,0,0)"
                data-separator-color="rgba(255,255,255,0.16)"
-               data-link-color="#FF0000"
+               data-link-color="#F7D950"
                data-font="Inter Tight"
                data-display-limit="6"></a>
           </div>
@@ -393,8 +397,9 @@
     </div>
   </footer>
 
-  <script src="js/i18n.js?v=15"></script>
-  <script src="js/fx.js?v=10"></script>
+  <script src="js/i18n.js?v=17"></script>
+  <script src="js/fx.js?v=12"></script>
+  <script src="js/plugin.js?v=2"></script>
   <script>
     // Safety net: any link to another website always opens in a new tab
     document.querySelectorAll('a[href^="http"]').forEach(function (a) {

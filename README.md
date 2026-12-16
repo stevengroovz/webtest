@@ -1,5 +1,12 @@
 # Steve N — website (fan page + press kit)
 
+> **This is the v2 test copy** (`PressWebsite-v2`). The live site is the `PressWebsite` folder.
+> - Publish it in a **separate** GitHub repo (e.g. `webtest-v2`) and leave **Custom domain empty** in its Pages settings,
+>   so it shows at `https://stevengroovz.github.io/webtest-v2/` and never takes over stevengroovz.com.
+> - Both pages have `<meta name="robots" content="noindex, nofollow">` so Google ignores this copy.
+>   **Before launching v2 on stevengroovz.com, delete that line (and the comment above it) from `index.html` and `presskit/index.html`,**
+>   then upload the files to the original `webtest` repo.
+
 Plain HTML + CSS (plus a few lines of JavaScript at the bottom of each page).
 No build step. Two pages share the same styles, translations and images:
 
@@ -20,7 +27,9 @@ favicon.ico
 .nojekyll      ← empty file: tells GitHub Pages to serve the files as they are (faster)
 presskit/      ← the press kit page
 css/           ← style.css (shared) + fan.css (fan page) + fx.css (vintage TV / glitch look, both pages)
+               + plugin.css (both pages: the look of the Chordsy / Bassmate plugins)
 js/            ← i18n.js (EN / ES / FR for both pages) + fx.js (photo pixel reveals, title glitches)
+               + plugin.js (both pages: LCD pixel lettering; fan page: pixel disco ball)
 assets/        ← images, logos, icons (assets/img/fan/ = fan page images)
 ```
 
@@ -93,9 +102,18 @@ The switcher in the top-right corner translates the whole page without reloading
   and remembers the choice.
 
 ## Editing tips
+- **Plugin look** (both pages: `css/plugin.css` + `js/plugin.js`, loaded after the other files, and `class="plug"` on `<body>`): same materials as the
+  Chordsy / Bassmate / Breaktime / Bluprnt plugins: warm charcoal panel, black glass screens, yellow key caps whose light
+  spills around them, square lamps next to labels, green status LED. Colours are at the top of `plugin.css` (`--y` yellow,
+  `--o` orange). Any element with `data-pix` is redrawn in LCD pixel letters (the real text stays for screen readers and
+  is redrawn when the language changes): "Low Effort", "groovy sexy indie dance house" and "Coming soon" on the fan page;
+  "Low Effort", the four key numbers and the 2.5M+ badge in the press kit.
+  The "Coming soon" card shows Bassmate's dithered disco ball. The colours of the name's scroll trail are `--trail` on `.fhero`.
+  Film grain is light (`opacity` under `.plug::after` in `plugin.css`). The ▶ PLAY / ● REC labels on the big photos were removed (fx.js).
+  To switch the plugin look off on a page, remove its two lines and `class="plug"` from that page.
 - **Vintage TV look** (`css/fx.css` + `js/fx.js`): light film grain, mono labels, soft scanlines only on the big photo panels, photos that load as
   pixels then sharpen, rare RGB glitches on the big titles,
-  the pixel letters (`.pxn`: N in Steve N, O in Low Effort, V in Live sets, O in Shows; ES/FR variants in `i18n.js`) and the trail the name leaves when you scroll (section 6 of `fx.js`), ▶ PLAY / ● REC overlay on the big photos.
+  the pixel letters (`.pxn`: N in Steve N, O in Low Effort, V in Live sets, O in Shows; ES/FR variants in `i18n.js`) and the trail the name leaves when you scroll (section 6 of `fx.js`).
   Grain strength: `opacity` under `body::after` in `fx.css`. To switch the whole look off, remove the
   `fx.css` and `fx.js` lines from both pages. Visitors with "reduce motion" on get the still look only.
 - **Colours**: at the top of `css/style.css` under `:root` (`--red`, `--navy`, `--cream`…).
@@ -103,4 +121,4 @@ The switcher in the top-right corner translates the whole page without reloading
 - **DJ set**: replace the SoundCloud track URL inside the SoundCloud `<iframe>`; the artwork updates itself.
 - **Booking messages** (press kit): the Email and WhatsApp links contain the pre-filled text (URL-encoded).
 - **Cache**: after editing a CSS or JS file, raise its `?v=` number where it's linked
-  (`style.css?v=34`, `fan.css?v=8`, `fx.css?v=11`, `i18n.js?v=15`, `fx.js?v=10`, in both pages for shared files) so returning visitors get the new version.
+  (`style.css?v=35`, `fan.css?v=8`, `fx.css?v=11`, `plugin.css?v=2`, `i18n.js?v=17`, `fx.js?v=12`, `plugin.js?v=2`, in both pages for shared files) so returning visitors get the new version.

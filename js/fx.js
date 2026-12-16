@@ -3,7 +3,6 @@
    1. Photos arrive like a TV signal: blocky pixels → sharp
    2. Big titles glitch (RGB slices) every few seconds, one at a time
    3. Small labels scramble on hover
-   4. VHS on-screen display (▶ PLAY / ● REC + timecode) on the big photos
    6. Fan hero: the name glides down on scroll and leaves a trail of outlines behind it
    Nothing here changes content; with "reduce motion" only the static look stays.
    ========================================================= */
@@ -16,40 +15,6 @@
   function inView(el) {
     var r = el.getBoundingClientRect();
     return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
-  }
-
-  /* ---------- 4. VHS on-screen display ---------- */
-  var osds = [];
-  document.querySelectorAll('.hl__frame').forEach(function (frame) {
-    var sec = frame.closest('section');
-    var rec = sec && /\b(sets|booking)\b/.test(sec.className);
-    var osd = document.createElement('span');
-    osd.className = 'fx-osd' + (rec ? ' fx-osd--rec' : '');
-    osd.setAttribute('aria-hidden', 'true');
-    osd.innerHTML = '<b>' + (rec ? 'Rec' : 'Play') + '</b><i>SP 00:00:00:00</i>';
-    frame.appendChild(osd);
-    osds.push({ el: osd.querySelector('i'), base: rnd(60, 3000), on: false });
-  });
-  if (osds.length) {
-    var t0 = performance.now();
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-    var tick = function (now) {
-      osds.forEach(function (o) {
-        if (!o.on) return;
-        var s = o.base + (now - t0) / 1000;
-        o.el.textContent = 'SP ' + pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' +
-          pad(Math.floor(s) % 60) + ':' + pad(Math.floor((s % 1) * 25));
-      });
-      if (!reduce) requestAnimationFrame(tick);
-    };
-    if ('IntersectionObserver' in window) {
-      var io4 = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { osds.forEach(function (o) { if (o.el.parentNode === e.target) o.on = e.isIntersecting; }); });
-      });
-      osds.forEach(function (o) { io4.observe(o.el.parentNode); });
-    } else osds.forEach(function (o) { o.on = true; });
-    if (reduce) { osds.forEach(function (o) { o.on = true; }); tick(t0); }   // static timecode
-    else requestAnimationFrame(tick);
   }
 
   if (reduce) return;   /* everything below moves */
@@ -258,6 +223,9 @@
     sec.insertBefore(cv, sec.firstChild);
     var ctx = cv.getContext('2d'), sprite = document.createElement('canvas'), solid = document.createElement('canvas');
     var g = null, cur = 0, raf = 0;
+    // trail colours, oldest outline first; css can set them with --trail on .fhero (css/plugin.css does)
+    var trail = getComputedStyle(sec).getPropertyValue('--trail').split(',').map(function (t) { return t.trim(); }).filter(Boolean);
+    if (trail.length < 2) trail = ['#1565D8', '#5A35D6', '#C2187A', '#FF1230', '#FF5A4A'];
 
     // Draw the name once as thin outlines, letter by letter where the browser placed each one
     function build() {
@@ -349,8 +317,7 @@
       ctx.globalAlpha = 1;
       var end = cur + g.h * .7, top = Math.min(end - g.fs * .5, Math.max(g.pad, window.scrollY + g.nav - g.y));   // start at the part below the menu bar
       var c = ctx.createLinearGradient(0, top, 0, end);
-      c.addColorStop(0, '#1565D8'); c.addColorStop(.3, '#5A35D6'); c.addColorStop(.55, '#C2187A');
-      c.addColorStop(.8, '#FF1230'); c.addColorStop(1, '#FF5A4A');
+      trail.forEach(function (col, i) { c.addColorStop(i / (trail.length - 1), col); });
       ctx.fillStyle = c;
       ctx.fillRect(0, 0, g.W, cv.height / g.dpr);
       // soft edge under the menu bar instead of a hard cut

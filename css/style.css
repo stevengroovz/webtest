@@ -763,8 +763,8 @@ strong { font-weight: 700; }
 /* Support clips (small vertical videos under "Supported by") */
 .clips {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 150px));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 150px));
+  gap: .85rem;
   margin-top: 1.5rem;
 }
 .clip { display: block; text-decoration: none; }
@@ -1101,7 +1101,7 @@ a.ctile:hover .ctile__arrow { color: var(--red); transform: translate(2px, -2px)
   .hl__stamp { right: auto; left: var(--gutter); bottom: auto; top: var(--gutter); font-size: .56rem; }
   .hl__badge span { font-size: .66rem; }
   .hl__content { width: auto; margin-top: calc(-1 * clamp(5rem, 22vw, 9rem)); }
-  .clips { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+  .clips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem .75rem; }
   .booking .hl__content { margin-top: calc(-1 * clamp(4rem, 18vw, 7rem)); }
 
   .release { grid-template-columns: 1fr; }
